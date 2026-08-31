@@ -1,0 +1,30 @@
+name: StudyMate CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy StudyMate
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Validate website files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All website files are present."
+
+      - name: Deploy to Vercel
+        run: |
+          curl -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+
+      - name: Deployment completed
+        run: echo "StudyMate deployment was triggered successfully."
