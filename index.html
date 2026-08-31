@@ -1,21 +1,278 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My CI/CD Project</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyMate - Student Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>My CI/CD Pipeline</h1>
+    <header>
+        <div class="logo">
+            StudyMate
+        </div>
 
-    <p>Welcome to my first website.</p>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#tasks">Tasks</a>
+            <a href="#subjects">Subjects</a>
+        </nav>
+    </header>
 
-    <h2>Continuous Integration and Continuous Deployment</h2>
 
-    <p>
-        This website will be automatically deployed
-        using GitHub Actions and Vercel.
-    </p>
+    <main>
+
+        <!-- Welcome Section -->
+
+        <section class="welcome" id="dashboard">
+
+            <div>
+                <p class="small-title">STUDENT PRODUCTIVITY</p>
+
+                <h1>
+                    Plan your studies.<br>
+                    Achieve your goals.
+                </h1>
+
+                <p>
+                    StudyMate helps students organize daily study tasks,
+                    track progress and stay consistent.
+                </p>
+
+                <button onclick="focusTasks()">
+                    Start Studying
+                </button>
+            </div>
+
+            <div class="progress-card">
+
+                <h3>Today's Progress</h3>
+
+                <div class="progress-circle">
+                    <span id="progress">0%</span>
+                </div>
+
+                <p id="progressText">
+                    Complete your first task.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="statistics">
+
+            <div class="stat">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="completedTasks">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat">
+                <h2>4</h2>
+                <p>Subjects</p>
+            </div>
+
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Focus</p>
+            </div>
+
+        </section>
+
+
+        <!-- Tasks -->
+
+        <section class="content-section" id="tasks">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="small-title">TODAY</p>
+                    <h2>Study Tasks</h2>
+                </div>
+
+                <button class="add-button" onclick="addTask()">
+                    + Add Task
+                </button>
+
+            </div>
+
+
+            <div id="taskList">
+
+                <div class="task">
+                    <input type="checkbox" onchange="updateProgress()">
+
+                    <div>
+                        <strong>Practice Python programming</strong>
+                        <p>Complete 3 coding problems</p>
+                    </div>
+
+                    <span>Python</span>
+                </div>
+
+
+                <div class="task">
+                    <input type="checkbox" onchange="updateProgress()">
+
+                    <div>
+                        <strong>Study Database Management</strong>
+                        <p>Revise SQL queries</p>
+                    </div>
+
+                    <span>DBMS</span>
+                </div>
+
+
+                <div class="task">
+                    <input type="checkbox" onchange="updateProgress()">
+
+                    <div>
+                        <strong>Prepare placement aptitude</strong>
+                        <p>Practice quantitative questions</p>
+                    </div>
+
+                    <span>Aptitude</span>
+                </div>
+
+
+                <div class="task">
+                    <input type="checkbox" onchange="updateProgress()">
+
+                    <div>
+                        <strong>Work on project</strong>
+                        <p>Complete today's project work</p>
+                    </div>
+
+                    <span>Project</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Subjects -->
+
+        <section class="content-section" id="subjects">
+
+            <p class="small-title">LEARNING</p>
+
+            <h2>My Subjects</h2>
+
+            <div class="subjects">
+
+                <div class="subject">
+                    <h3>Python</h3>
+                    <p>Programming & Development</p>
+
+                    <div class="bar">
+                        <div style="width: 75%"></div>
+                    </div>
+
+                    <small>75% completed</small>
+                </div>
+
+
+                <div class="subject">
+                    <h3>Database Management</h3>
+                    <p>SQL & DBMS</p>
+
+                    <div class="bar">
+                        <div style="width: 60%"></div>
+                    </div>
+
+                    <small>60% completed</small>
+                </div>
+
+
+                <div class="subject">
+                    <h3>Web Development</h3>
+                    <p>HTML, CSS & JavaScript</p>
+
+                    <div class="bar">
+                        <div style="width: 70%"></div>
+                    </div>
+
+                    <small>70% completed</small>
+                </div>
+
+
+                <div class="subject">
+                    <h3>Cloud Computing</h3>
+                    <p>Cloud & DevOps</p>
+
+                    <div class="bar">
+                        <div style="width: 50%"></div>
+                    </div>
+
+                    <small>50% completed</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CI/CD Section -->
+
+        <section class="pipeline">
+
+            <p class="small-title">PROJECT TECHNOLOGY</p>
+
+            <h2>Automated CI/CD Deployment</h2>
+
+            <p>
+                Every time the project code is updated on GitHub,
+                GitHub Actions automatically deploys the latest version
+                of StudyMate to the live website.
+            </p>
+
+            <div class="pipeline-flow">
+
+                <div>Code</div>
+                <strong>→</strong>
+
+                <div>GitHub</div>
+                <strong>→</strong>
+
+                <div>GitHub Actions</div>
+                <strong>→</strong>
+
+                <div>Vercel</div>
+                <strong>→</strong>
+
+                <div>Live Website</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            StudyMate © 2026 | Student Study Planner
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
 
 </body>
 </html>
